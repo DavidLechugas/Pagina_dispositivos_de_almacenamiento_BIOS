@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exposición: Dispositivos de Almacenamiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-5xl">
+        <!-- Encabezado de la presentación -->
+        <header class="mb-4 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-cyan-400">Dispositivos de almacenamiento y BIOS</h1>
+            <p id="slide-counter" class="text-slate-400 mt-1">Diapositiva 1 de 9</p>
+        </header>
+
+        <!-- Contenedor de las diapositivas -->
+        <main id="presentation-container" class="relative w-full aspect-video bg-slate-800 rounded-2xl shadow-2xl shadow-cyan-500/10 overflow-hidden">
+            
+            <!-- Diapositiva 1: Portada -->
+            <div id="slide-1" class="slide w-full h-full">
+                <div class="slide-content bg-gradient-to-br from-slate-800 to-slate-900">
+                    <h2 class="text-4xl md:text-6xl font-bold text-cyan-300 tracking-tight">¿Que son los dispositivos de Almacenamiento y la BIOS?</h2>
+                    <div class="border-t-2 border-cyan-400 w-24 my-8"></div>
+                    <p class="text-lg text-slate-400">Presentado por:
+                        <p>David Leonardo Sánchez Guerra</p>
+                        <p>Nicolas Bohorquez Medina</p>
+                        <p>Karla Andrea Martinez Rios</p>
+                        <p>Santiago Castro Escobar</p>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Diapositiva 2: ¿Qué son? -->
+            <div id="slide-2" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">¿Qué son los Dispositivos de Almacenamiento?</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <img src="img/imagen_1.jpg" alt="Iconos de almacenamiento" class="w-1/2 md:w-1/3 rounded-lg shadow-lg">
+                        <ul class="space-y-4 text-lg text-left max-w-2xl">
+                            <li class="bg-slate-700/50 p-4 rounded-lg"><strong>Definición:</strong> Componentes para guardar o recuperar información de forma temporal o permanente.</li>
+                            <li class="bg-slate-700/50 p-4 rounded-lg"><strong>Función:</strong> Actúan como la memoria a largo plazo de la computadora.</li>
+                            <li class="bg-slate-700/50 p-4 rounded-lg text-cyan-300"><strong>Importancia:</strong> Son vitales para guardar desde el S.O. hasta nuestros archivos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 3: Primario vs Secundario -->
+            <div id="slide-3" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Primario vs. Secundario</h2>
+                    <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl">
+                        <div class="flex-1 bg-slate-700/50 p-6 rounded-lg border border-slate-600">
+                            <img src="img/imagen_2.jpg" alt="Memoria RAM" class="rounded-md mx-auto mb-4">
+                            <h3 class="text-2xl font-semibold text-cyan-400 mb-3">Primario (Volátil)</h3>
+                            <p>La "mesa de trabajo". Rápida, pero pierde los datos sin electricidad.</p>
+                        </div>
+                        <div class="flex-1 bg-slate-700/50 p-6 rounded-lg border border-slate-600">
+                            <img src="img/imagen_3.jpg" alt="Dispositivos secundarios" class="rounded-md mx-auto mb-4">
+                            <h3 class="text-2xl font-semibold text-cyan-400 mb-3">Secundario (Permanente)</h3>
+                            <p>El "archivador". Guarda la info incluso al apagar el equipo, ademas puede ser tener diferentes presentaciones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal para agrandar imágenes -->
+            <div id="image-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+                <div class="relative">
+                    <button id="close-modal" class="absolute top-2 right-2 bg-slate-800/80 hover:bg-cyan-500 text-white rounded-full p-2 text-xl font-bold">&times;</button>
+                    <img id="modal-img" src="" alt="Imagen ampliada" class="max-w-[90vw] max-h-[80vh] rounded-lg shadow-2xl border-4 border-cyan-400">
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const modal = document.getElementById('image-modal');
+                const modalImg = document.getElementById('modal-img');
+                const closeModal = document.getElementById('close-modal');
+
+                // Delegación para todas las imágenes dentro de las diapositivas
+                document.getElementById('presentation-container').addEventListener('click', function(e) {
+                    const target = e.target;
+                    if (target.tagName === 'IMG' && !target.closest('#image-modal')) {
+                        modalImg.src = target.src;
+                        modalImg.alt = target.alt || '';
+                        modal.classList.remove('hidden');
+                    }
+                });
+
+                closeModal.addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                    modalImg.src = '';
+                });
+
+                // Cerrar modal con fondo oscuro o tecla ESC
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                        modalImg.src = '';
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (!modal.classList.contains('hidden') && e.key === 'Escape') {
+                        modal.classList.add('hidden');
+                        modalImg.src = '';
+                    }
+                });
+            });
+            </script>
+            <!-- modal fotos fin -->
+            
+
+            <!-- Diapositiva 4: HDD -->
+            <div id="slide-4" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">El Disco Duro Mecánico (HDD)</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <img src="img/gif_disco.gif" alt="Disco Duro Mecánico" class="w-3/4 md:w-2/3 rounded-lg shadow-lg">
+                        <ul class="text-left space-y-3 text-lg">
+                           <li><span class="font-semibold text-cyan-400">Tecnología:</span> Usa discos magnéticos que giran y un cabezal lector.</li>
+                           <li><span class="font-semibold text-cyan-400">Partes:</span> Platos, Cabeza lectora y Motor.</li>
+                           <li><span class="font-semibold text-cyan-400">Ventajas:</span> Gran capacidad a bajo costo.</li>
+                           <li><span class="font-semibold text-cyan-400">Ideal para:</span> Guardar grandes cantidades de archivos (fotos, videos, backups).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 5: SSD & NVMe -->
+            <div id="slide-5" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">La Revolución del Estado Sólido (SSD y NVMe)</h2>
+                     <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <img src="img/imagen_4_ssd.jpg" alt="Unidad de Estado Sólido" class="w-3/4 md:w-2/3 rounded-lg shadow-lg">
+                        <ul class="text-left space-y-3 text-lg">
+                           <li><span class="font-semibold text-cyan-400">Tecnología:</span> Sin partes móviles, usa chips de memoria flash.</li>
+                           <li><span class="font-semibold text-cyan-400">Ventajas:</span> Extremadamente rápidos, silenciosos y resistentes.</li>
+                           <li class="mt-2 p-2 bg-slate-700/60 rounded"><strong>SSD SATA:</strong> Mucho más rápido que un HDD.</li>
+                           <li class="p-2 bg-slate-700/60 rounded"><strong>SSD NVMe:</strong> El rey de la velocidad, se conecta directo a la placa base.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Diapositiva 5.1: partes de un ssd -->
+            <div id="slide-6" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">La Revolución del Estado Sólido (SSD y NVMe)</h2>
+                     <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <img src="img/imagen_5_ssd_partes.jpg" alt="Unidad de Estado Sólido" class="w-3/2 md:w-3/3 rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 6: BIOS -->
+            <div id="slide-7" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">El Arranque del Sistema: ¿Qué es el BIOS?</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <img src="img/imagen_6_bios.jpg" alt="Chip de BIOS en una placa base" class="w-1/2 md:w-1/3 rounded-lg shadow-lg">
+                        <ul class="space-y-4 text-lg text-left">
+                            <li class="bg-slate-700/50 p-3 rounded-lg"><strong>Significado:</strong> Sistema Básico de Entrada y Salida.</li>
+                            <li class="bg-slate-700/50 p-3 rounded-lg"><strong>Función:</strong> Es el primer programa que se ejecuta, la "chispa" que inicia todo.</li>
+                            <li class="bg-slate-700/50 p-3 rounded-lg"><strong>Tarea:</strong> Despierta y gestiona la comunicación entre el hardware y el S.O.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Diapositiva 7: Proceso de Encendido -->
+            <div id="slide-8" class="slide w-full h-full hidden">
+                 <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">El Proceso de Encendido</h2>
+                    <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl">
+                        <div class="flex-1 bg-slate-700/50 p-6 rounded-lg border border-slate-600">
+                            <img src="img/POST.jpg" alt="Checklist de POST" class="rounded-md mx-auto mb-4">
+                            <h3 class="text-2xl font-semibold text-cyan-400 mb-3">Paso 1: POST</h3>
+                            <p><strong>(Power-On Self Test)</strong>. El BIOS revisa que todo el hardware funcione. Es un autodiagnóstico.</p>
+                        </div>
+                        <div class="flex-1 bg-slate-700/50 p-6 rounded-lg border border-slate-600">
+                             <img src="img/inicio_win.gif" alt="Cargando Sistema Operativo" class="rounded-md mx-auto mb-4">
+                            <h3 class="text-2xl font-semibold text-cyan-400 mb-3">Paso 2: Cargador de Arranque</h3>
+                            <p>Si el POST es exitoso, el BIOS busca y carga el Sistema Operativo desde el SSD/HDD.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 8: UEFI -->
+            <div id="slide-9" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">La Evolución del BIOS: UEFI</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <img src="img/uefi-bios.gif" alt="Interfaz UEFI" class="w-1/2 rounded-lg shadow-lg">
+                        <div class="text-left">
+                            <p class="mb-4 text-lg">Su sucesor moderno es el <strong>UEFI (Interfaz de Firmware Extensible y Unificada)</strong>.</p>
+                            <ul class="space-y-3">
+                                <li class="bg-green-500/10 text-green-300 p-3 rounded-lg">✅ Interfaz gráfica moderna (se usa con el ratón).</li>
+                                <li class="bg-green-500/10 text-green-300 p-3 rounded-lg">✅ Arranques mucho más rápidos y seguros.</li>
+                                <li class="bg-green-500/10 text-green-300 p-3 rounded-lg">✅ Mejor soporte para hardware nuevo.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Diapositiva 9: Resumen y Preguntas -->
+            <div id="slide-10" class="slide w-full h-full hidden">
+                <div class="slide-content">
+                    <h2 class="text-4xl md:text-5xl font-bold text-cyan-300 mb-8">Conclusión</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl">
+                        <div class="text-left space-y-4 text-xl">
+                            <p>➡️ <strong>Almacenamiento:</strong> Los <span class="text-cyan-400 font-semibold">HDD</span> dan capacidad, los <span class="text-cyan-400 font-semibold">SSD/NVMe</span> dan velocidad y la <span class="text-cyan-400 font-semibold">RAM</span> nos permite ejecutar.</p>
+                            <p>➡️ <strong>BIOS/UEFI:</strong> Es el firmware que <span class="text-cyan-400 font-semibold">inicia</span> la PC, <span class="text-cyan-400 font-semibold">comprueba</span> el hardware (POST) y <span class="text-cyan-400 font-semibold">carga</span> el Sistema Operativo.</p>
+                        </div>
+                         <img src="img/dance.gif" alt="Signo de interrogación" class="w-1/3 rounded-lg shadow-lg hidden md:block">
+                    </div>
+                    <h3 class="mt-12 text-3xl font-bold">¡Gracias!</h3>
+                </div>
+            </div>
+        </main>
+
+        <!-- Controles de Navegación -->
+        <footer class="mt-4 flex justify-between items-center w-full max-w-5xl">
+            <button id="prev-btn" class="bg-slate-700 hover:bg-cyan-500 text-white font-bold py-2 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                Anterior
+            </button>
+            <span class="text-slate-400">Navega con los botones</span>
+            <button id="next-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                Siguiente
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // Lógica de la presentación
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            
+            let currentSlide = 1;
+            const totalSlides = slides.length;
+
+            function updateSlideView() {
+                slides.forEach(slide => {
+                    slide.classList.add('hidden');
+                });
+
+                const activeSlide = document.getElementById(`slide-${currentSlide}`);
+                if (activeSlide) {
+                    activeSlide.classList.remove('hidden');
+                }
+
+                slideCounter.textContent = `Diapositiva ${currentSlide} de ${totalSlides}`;
+                prevBtn.disabled = currentSlide === 1;
+                nextBtn.disabled = currentSlide === totalSlides;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides) {
+                    currentSlide++;
+                    updateSlideView();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 1) {
+                    currentSlide--;
+                    updateSlideView();
+                }
+            });
+
+            // Navegación con teclas de flecha
+            document.addEventListener('keydown', (e) => {
+                if(e.key === 'ArrowRight') {
+                    nextBtn.click();
+                } else if (e.key === 'ArrowLeft') {
+                    prevBtn.click();
+                }
+            });
+
+            updateSlideView();
+        });
+    </script>
+</body>
+</html>
+
